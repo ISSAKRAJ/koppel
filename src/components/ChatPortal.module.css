@@ -1,0 +1,251 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  background-color: var(--background);
+  font-family: -apple-system, sans-serif;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid var(--border);
+  background-color: var(--surface);
+}
+
+.statusArea {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.roomIdDisplay {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: #a1a1aa;
+}
+
+.roomIdDisplay span {
+  color: var(--foreground);
+  user-select: all;
+}
+
+.statusIndicator {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #f59e0b; /* Connecting (amber) */
+}
+
+.statusIndicator.connected {
+  color: var(--accent); /* Connected (green) */
+}
+
+.statusIndicator.disconnected {
+  color: var(--destructive); /* Error/Disconnected (red) */
+}
+
+.statusDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+
+.burnButton {
+  background-color: transparent;
+  border: 1px solid var(--destructive);
+  color: var(--destructive);
+  padding: 0.6rem 1.2rem;
+  font-family: var(--font-mono);
+  font-weight: bold;
+  font-size: 0.85rem;
+  border-radius: 4px;
+  transition: all 0.2s;
+  letter-spacing: 0.05em;
+}
+
+.burnButton:hover {
+  background-color: var(--destructive);
+  color: var(--background);
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.4);
+}
+
+.chatArea {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  max-width: 900px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.messageRow {
+  display: flex;
+  width: 100%;
+}
+
+.messageRow.you {
+  justify-content: flex-end;
+}
+
+.messageRow.peer {
+  justify-content: flex-start;
+}
+
+.messageRow.system {
+  justify-content: center;
+  margin: 1rem 0;
+}
+
+.messageBubble {
+  max-width: 70%;
+  padding: 1rem;
+  border-radius: 8px;
+  line-height: 1.5;
+  word-wrap: break-word;
+}
+
+.you .messageBubble {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--foreground);
+  border-bottom-right-radius: 0;
+}
+
+.peer .messageBubble {
+  background-color: var(--surface-hover);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  border-bottom-left-radius: 0;
+}
+
+.system .messageBubble {
+  background-color: transparent;
+  color: #a1a1aa;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  border: 1px dashed var(--border);
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+}
+
+.timestamp {
+  display: block;
+  font-size: 0.7rem;
+  margin-top: 0.5rem;
+  opacity: 0.5;
+  text-align: right;
+  font-family: var(--font-mono);
+}
+
+.peer .timestamp {
+  color: var(--foreground); /* Neutralize timestamp color so it doesn't look like accent */
+}
+
+.inputArea {
+  padding: 1.5rem;
+  background-color: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.inputForm {
+  display: flex;
+  gap: 1rem;
+}
+
+.messageInput {
+  flex: 1;
+  background-color: var(--background);
+  border: 1px solid var(--border);
+  color: var(--foreground);
+  padding: 1rem;
+  border-radius: 4px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.messageInput:focus {
+  border-color: var(--accent);
+}
+
+.messageInput:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.fileButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  width: 3.5rem;
+  transition: all 0.2s;
+}
+
+.fileButton:hover:not(:disabled) {
+  background-color: var(--surface-hover);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.fileButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.sendButton {
+  background-color: var(--accent);
+  color: var(--background);
+  font-weight: 600;
+  padding: 0 2rem;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  transition: all 0.2s;
+}
+
+.sendButton:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+  box-shadow: 0 0 15px rgba(16, 185, 129, 0.3);
+}
+
+.sendButton:disabled {
+  background-color: var(--border);
+  color: #71717a;
+  cursor: not-allowed;
+}
+
+.copyButton {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--accent);
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  margin-left: 0.5rem;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.copyButton:hover {
+  background: var(--surface-hover);
+}

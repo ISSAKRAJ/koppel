@@ -1,0 +1,82 @@
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  backdrop-filter: blur(8px);
+}
+
+.modal {
+  background-color: var(--surface);
+  border: 1px solid var(--accent);
+  padding: 3rem;
+  border-radius: 8px;
+  max-width: 500px;
+  text-align: center;
+  box-shadow: 0 0 40px rgba(16, 185, 129, 0.15);
+}
+
+.badge {
+  display: inline-block;
+  background-color: var(--accent);
+  color: var(--background);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: bold;
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.1em;
+}
+
+.title {
+  font-family: var(--font-mono);
+  margin-bottom: 1rem;
+  font-size: 1.8rem;
+  color: var(--foreground);
+}
+
+.description {
+  color: #a1a1aa;
+  margin-bottom: 2.5rem;
+  line-height: 1.6;
+}
+
+.buttonGroup {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.upgradeBtn {
+  background-color: var(--accent);
+  color: var(--background);
+  font-weight: 600;
+  padding: 0.8rem 1.5rem;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.upgradeBtn:hover {
+  background-color: var(--accent-hover);
+}
+
+.closeBtn {
+  background-color: transparent;
+  color: #a1a1aa;
+  border: 1px solid var(--border);
+  padding: 0.8rem 1.5rem;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.closeBtn:hover {
+  background-color: var(--surface-hover);
+  color: var(--foreground);
+}
